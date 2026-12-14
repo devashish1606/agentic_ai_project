@@ -1,0 +1,27 @@
+# Core API & Validation
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+pydantic>=2.10.0
+python-dotenv>=1.0.1
+httpx>=0.28.0
+
+# LLM Providers
+openai>=1.60.0
+
+# Async Queues & Caching (Valkey / Redis + Python RQ)
+redis>=5.2.0
+rq>=2.1.0
+
+# RAG, Vector DB & Checkpointing
+qdrant-client>=1.13.0
+pymongo>=4.11.0
+langgraph>=0.2.70
+langgraph-checkpoint-mongodb>=0.1.0
+
+# Memory & Graph Stores
+mem0ai>=0.1.50
+neo4j>=5.27.0
+
+# MCP & Testing
+mcp>=1.3.0
+pytest>=8.3.0

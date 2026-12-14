@@ -1,0 +1,3 @@
+Line 1: Python uses UTF-8 text encoding.
+Line 2: Context managers auto-close files.
+Line 3: Appended safely without overwriting.

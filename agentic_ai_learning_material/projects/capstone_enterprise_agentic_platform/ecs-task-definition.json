@@ -1,0 +1,139 @@
+{
+  "family": "enterprise-agentic-platform",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::ACCOUNT_ID:role/enterpriseAgenticTaskRole",
+  "runtimePlatform": {
+    "cpuArchitecture": "X86_64",
+    "operatingSystemFamily": "LINUX"
+  },
+  "containerDefinitions": [
+    {
+      "name": "api",
+      "image": "ACCOUNT_ID.dkr.ecr.AWS_REGION.amazonaws.com/enterprise-agentic-platform:latest",
+      "essential": true,
+      "cpu": 512,
+      "memory": 1024,
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp",
+          "name": "http"
+        }
+      ],
+      "environment": [
+        {"name": "ENVIRONMENT", "value": "production"},
+        {"name": "MOCK_MODE", "value": "false"},
+        {"name": "LLM_PROVIDER", "value": "openai"},
+        {"name": "LLM_FALLBACK_PROVIDERS", "value": "gemini,mock"},
+        {"name": "RQ_QUEUE_NAME", "value": "agentic_jobs"},
+        {"name": "MAX_GRAPH_STEPS", "value": "8"}
+      ],
+      "secrets": [
+        {
+          "name": "OPENAI_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:AWS_REGION:ACCOUNT_ID:secret:agentic/openai_api_key"
+        },
+        {
+          "name": "GEMINI_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:AWS_REGION:ACCOUNT_ID:secret:agentic/gemini_api_key"
+        },
+        {
+          "name": "REDIS_URL",
+          "valueFrom": "arn:aws:secretsmanager:AWS_REGION:ACCOUNT_ID:secret:agentic/redis_url"
+        },
+        {
+          "name": "QDRANT_URL",
+          "valueFrom": "arn:aws:secretsmanager:AWS_REGION:ACCOUNT_ID:secret:agentic/qdrant_url"
+        },
+        {
+          "name": "MONGO_URI",
+          "valueFrom": "arn:aws:secretsmanager:AWS_REGION:ACCOUNT_ID:secret:agentic/mongo_uri"
+        },
+        {
+          "name": "NEO4J_URI",
+          "valueFrom": "arn:aws:secretsmanager:AWS_REGION:ACCOUNT_ID:secret:agentic/neo4j_uri"
+        },
+        {
+          "name": "NEO4J_PASSWORD",
+          "valueFrom": "arn:aws:secretsmanager:AWS_REGION:ACCOUNT_ID:secret:agentic/neo4j_password"
+        }
+      ],
+      "healthCheck": {
+        "command": [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)\""
+        ],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 20
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/enterprise-agentic-platform",
+          "awslogs-region": "AWS_REGION",
+          "awslogs-stream-prefix": "api"
+        }
+      }
+    },
+    {
+      "name": "worker",
+      "image": "ACCOUNT_ID.dkr.ecr.AWS_REGION.amazonaws.com/enterprise-agentic-platform:latest",
+      "essential": true,
+      "cpu": 512,
+      "memory": 1024,
+      "command": ["python", "-m", "app.worker"],
+      "environment": [
+        {"name": "ENVIRONMENT", "value": "production"},
+        {"name": "MOCK_MODE", "value": "false"},
+        {"name": "LLM_PROVIDER", "value": "openai"},
+        {"name": "LLM_FALLBACK_PROVIDERS", "value": "gemini,mock"},
+        {"name": "RQ_QUEUE_NAME", "value": "agentic_jobs"},
+        {"name": "MAX_GRAPH_STEPS", "value": "8"}
+      ],
+      "secrets": [
+        {
+          "name": "OPENAI_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:AWS_REGION:ACCOUNT_ID:secret:agentic/openai_api_key"
+        },
+        {
+          "name": "GEMINI_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:AWS_REGION:ACCOUNT_ID:secret:agentic/gemini_api_key"
+        },
+        {
+          "name": "REDIS_URL",
+          "valueFrom": "arn:aws:secretsmanager:AWS_REGION:ACCOUNT_ID:secret:agentic/redis_url"
+        },
+        {
+          "name": "QDRANT_URL",
+          "valueFrom": "arn:aws:secretsmanager:AWS_REGION:ACCOUNT_ID:secret:agentic/qdrant_url"
+        },
+        {
+          "name": "MONGO_URI",
+          "valueFrom": "arn:aws:secretsmanager:AWS_REGION:ACCOUNT_ID:secret:agentic/mongo_uri"
+        },
+        {
+          "name": "NEO4J_URI",
+          "valueFrom": "arn:aws:secretsmanager:AWS_REGION:ACCOUNT_ID:secret:agentic/neo4j_uri"
+        },
+        {
+          "name": "NEO4J_PASSWORD",
+          "valueFrom": "arn:aws:secretsmanager:AWS_REGION:ACCOUNT_ID:secret:agentic/neo4j_password"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/enterprise-agentic-platform",
+          "awslogs-region": "AWS_REGION",
+          "awslogs-stream-prefix": "worker"
+        }
+      }
+    }
+  ]
+}

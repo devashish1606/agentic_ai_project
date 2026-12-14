@@ -1,0 +1,56 @@
+# ==============================================================================
+# Module 10: Agent Memory Layer — Dedicated Qdrant Vector Store (Docker Compose)
+# ==============================================================================
+# Purpose:
+#   Runs a dedicated Qdrant instance tuned for AI agent long-term memory
+#   storage (separate from raw RAG document corpora so retention policies,
+#   payload indexes, and GDPR per-user deletions remain cleanly isolated).
+#
+# Quick Start:
+#   docker compose up -d
+#   curl -sf http://localhost:6333/healthz
+# ==============================================================================
+
+services:
+  qdrant-memory:
+    image: qdrant/qdrant:v1.12.5
+    container_name: agent_memory_qdrant
+    restart: unless-stopped
+    ports:
+      # REST API & Qdrant Web Dashboard (http://localhost:6333/dashboard)
+      - "6333:6333"
+      # gRPC high-throughput binary protocol (recommended for Mem0 / prod SDKs)
+      - "6334:6334"
+    environment:
+      # Optional API key for non-local deployments; read from shell / .env file
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:-}
+      # Log level: INFO for production, DEBUG when diagnosing HNSW / filters
+      QDRANT__LOG_LEVEL: ${QDRANT_LOG_LEVEL:-INFO}
+      # Enable on-disk payload storage for large episodic memory histories
+      QDRANT__STORAGE__ON_DISK_PAYLOAD: "true"
+      # Optimizer thresholds tuned for frequent small memory upserts/deletes
+      QDRANT__STORAGE__OPTIMIZERS__DEFAULT_SEGMENT_NUMBER: "2"
+      QDRANT__STORAGE__OPTIMIZERS__MEMMAP_THRESHOLD_KB: "20000"
+      # Telemetry opt-out for air-gapped / privacy-sensitive environments
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes:
+      - qdrant_memory_storage:/qdrant/storage
+      - qdrant_memory_snapshots:/qdrant/snapshots
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf \"GET /healthz HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+
+volumes:
+  qdrant_memory_storage:
+    driver: local
+  qdrant_memory_snapshots:
+    driver: local

@@ -1,0 +1,11 @@
+{
+  "course": "Python Revision",
+  "topics": [
+    "Basics",
+    "OOP",
+    "Generators"
+  ],
+  "active": true,
+  "extra": null,
+  "version": 3.9
+}

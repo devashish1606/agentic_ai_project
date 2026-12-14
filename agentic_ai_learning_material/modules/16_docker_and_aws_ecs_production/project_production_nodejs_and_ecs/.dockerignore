@@ -1,0 +1,25 @@
+# Version control & local OS metadata
+.git
+.gitignore
+.DS_Store
+Thumbs.db
+
+# Local dependencies & build outputs (never leak macOS/Windows native modules into Linux container)
+node_modules
+app/node_modules
+npm-debug.log*
+yarn-error.log*
+coverage
+dist
+
+# Secrets & environment files (inject at runtime via Compose / AWS Secrets Manager)
+.env
+.env.*
+*.pem
+*.key
+
+# Documentation & deployment scripts (keep build context minimal)
+README.md
+docker-compose.yml
+ecs-task-definition.json
+deploy_ecs.sh

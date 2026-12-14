@@ -1,0 +1,76 @@
+services:
+  valkey:
+    image: valkey/valkey:8.0-alpine
+    container_name: prod-valkey
+    restart: unless-stopped
+    command: ["valkey-server", "--appendonly", "yes", "--save", "60", "1"]
+    volumes:
+      - valkey_data:/data
+    networks:
+      - app_backend_net
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_VERSION: "${APP_VERSION:-1.0.0}"
+    image: ecs-production-node-api:${APP_VERSION:-1.0.0}
+    container_name: prod-node-api
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3000"
+      REDIS_URL: redis://valkey:6379
+      SHUTDOWN_TIMEOUT_MS: "15000"
+    depends_on:
+      valkey:
+        condition: service_healthy
+    networks:
+      - app_frontend_net
+      - app_backend_net
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/ready').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 512M
+
+networks:
+  app_frontend_net:
+    driver: bridge
+  app_backend_net:
+    driver: bridge
+    internal: true   # Valkey has ZERO outbound internet access
+
+volumes:
+  valkey_data:
+    driver: local

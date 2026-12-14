@@ -1,0 +1,135 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: capstone_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      MOCK_MODE: ${MOCK_MODE:-false}
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_FALLBACK_PROVIDERS: ${LLM_FALLBACK_PROVIDERS:-gemini,ollama,mock}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      QDRANT_URL: http://qdrant:6333
+      REDIS_URL: redis://valkey:6379/0
+      RQ_QUEUE_NAME: ${RQ_QUEUE_NAME:-agentic_jobs}
+      MONGO_URI: mongodb://admin:${MONGO_PASSWORD:-changeme_local_dev}@mongodb:27017/?authSource=admin
+      MONGO_DB_NAME: ${MONGO_DB_NAME:-agentic_platform}
+      NEO4J_URI: ${NEO4J_URI:-}
+      NEO4J_USERNAME: ${NEO4J_USERNAME:-neo4j}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-}
+      MAX_GRAPH_STEPS: ${MAX_GRAPH_STEPS:-8}
+    depends_on:
+      valkey:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - frontend
+      - backend
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: capstone_rq_worker
+    restart: unless-stopped
+    command: ["python", "-m", "app.worker"]
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      MOCK_MODE: ${MOCK_MODE:-false}
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_FALLBACK_PROVIDERS: ${LLM_FALLBACK_PROVIDERS:-gemini,ollama,mock}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      QDRANT_URL: http://qdrant:6333
+      REDIS_URL: redis://valkey:6379/0
+      RQ_QUEUE_NAME: ${RQ_QUEUE_NAME:-agentic_jobs}
+      MONGO_URI: mongodb://admin:${MONGO_PASSWORD:-changeme_local_dev}@mongodb:27017/?authSource=admin
+      MONGO_DB_NAME: ${MONGO_DB_NAME:-agentic_platform}
+      NEO4J_URI: ${NEO4J_URI:-}
+      NEO4J_USERNAME: ${NEO4J_USERNAME:-neo4j}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-}
+      MAX_GRAPH_STEPS: ${MAX_GRAPH_STEPS:-8}
+    depends_on:
+      valkey:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    networks:
+      - backend
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    container_name: capstone_valkey
+    restart: unless-stopped
+    command: ["valkey-server", "--appendonly", "yes"]
+    volumes:
+      - valkey_data:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - backend
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    container_name: capstone_qdrant
+    restart: unless-stopped
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf \"GET /readyz HTTP/1.1\\r\\nHost: localhost\\r\\n\\r\\n\" >&3 && grep -q 200 <&3'"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - backend
+
+  mongodb:
+    image: mongo:8.0
+    container_name: capstone_mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-changeme_local_dev}
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - backend
+
+networks:
+  frontend:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true
+
+volumes:
+  valkey_data:
+  qdrant_data:
+  mongo_data:

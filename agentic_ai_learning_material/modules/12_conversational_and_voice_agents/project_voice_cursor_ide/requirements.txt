@@ -1,0 +1,3 @@
+# Optional for --live OpenAI Audio API mode (--test, --demo, and --mock use Python stdlib only)
+openai>=1.68.0
+python-dotenv>=1.0.1

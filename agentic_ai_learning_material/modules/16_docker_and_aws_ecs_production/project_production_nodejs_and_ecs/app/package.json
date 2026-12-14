@@ -1,0 +1,16 @@
+{
+  "name": "ecs-production-node-api",
+  "version": "1.0.0",
+  "description": "Production-ready Express API demonstrating Docker multi-stage builds, Redis/Valkey Compose orchestration, and AWS ECS Fargate deployment",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "redis": "^4.7.0"
+  }
+}

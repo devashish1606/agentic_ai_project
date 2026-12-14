@@ -1,0 +1,93 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: local-ai-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    environment:
+      - OLLAMA_KEEP_ALIVE=10m
+      - OLLAMA_NUM_PARALLEL=2
+      - OLLAMA_MAX_QUEUE=64
+      - OLLAMA_FLASH_ATTENTION=1
+      - OLLAMA_KV_CACHE_TYPE=q8_0
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - ai_gateway_net
+    # NOTE: Uncomment the deploy block below on Linux hosts with NVIDIA Container Toolkit.
+    # On macOS (Apple Silicon), Docker runs inside a Linux VM without Metal GPU passthrough;
+    # for Metal acceleration on Mac, run Ollama natively (`ollama serve`) and set
+    # OLLAMA_BASE_URL=http://host.docker.internal:11434 on openwebui and fastapi-gateway.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  openwebui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: local-ai-openwebui
+    restart: unless-stopped
+    ports:
+      - "3000:8080"
+    environment:
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://ollama:11434}
+      - WEBUI_AUTH=${WEBUI_AUTH:-false}
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY:-local-dev-change-this-secret}
+      - ENABLE_SIGNUP=${ENABLE_SIGNUP:-true}
+    volumes:
+      - openwebui_data:/app/backend/data
+    networks:
+      - ai_gateway_net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  fastapi-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: local-ai-gateway
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://ollama:11434}
+      - DEFAULT_MODEL=${DEFAULT_MODEL:-llama3.2:3b}
+      - OLLAMA_KEEP_ALIVE=${OLLAMA_KEEP_ALIVE:-10m}
+      - REQUEST_TIMEOUT_SECONDS=${REQUEST_TIMEOUT_SECONDS:-120}
+    networks:
+      - ai_gateway_net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+networks:
+  ai_gateway_net:
+    driver: bridge
+    name: ai_gateway_net
+
+volumes:
+  ollama_data:
+    name: local_ai_ollama_data
+  openwebui_data:
+    name: local_ai_openwebui_data

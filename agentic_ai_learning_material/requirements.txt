@@ -1,0 +1,45 @@
+# Core AI & LLM SDKs
+openai>=1.60.0
+pydantic>=2.10.0
+python-dotenv>=1.0.1
+httpx>=0.28.0
+numpy>=2.0.0
+tiktoken>=0.8.0
+
+# API & Async Queues
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+redis>=5.2.0
+rq>=2.1.0
+
+# Hugging Face & Local Inference
+transformers>=4.48.0
+huggingface-hub>=0.28.0
+accelerate>=1.3.0
+
+# RAG & LangChain
+langchain>=0.3.18
+langchain-core>=0.3.34
+langchain-openai>=0.3.4
+langchain-community>=0.3.17
+langchain-qdrant>=0.2.0
+langchain-text-splitters>=0.3.6
+pypdf>=5.2.0
+qdrant-client>=1.13.0
+
+# LangGraph & Persistence
+langgraph>=0.2.70
+langgraph-checkpoint-mongodb>=0.1.0
+pymongo>=4.11.0
+
+# Memory & Graph Databases
+mem0ai>=0.1.50
+neo4j>=5.27.0
+kuzu>=0.7.0
+
+# Model Context Protocol & OpenAI Agents SDK
+mcp>=1.3.0
+openai-agents>=0.0.7
+
+# Testing
+pytest>=8.3.0

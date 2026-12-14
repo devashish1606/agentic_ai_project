@@ -1,0 +1,58 @@
+Northwind Labs Employee Handbook
+Sample document for the AI Personal Knowledge Assistant
+
+This handbook is fictional. Northwind Labs is not a real company, and these rules are not a real employer's policy. The file exists so the assistant can be demonstrated on any computer without uploading confidential documents.
+
+1. Annual leave
+
+Every full-time employee receives 20 working days of annual leave in a calendar year. The year runs from 1 January to 31 December. Annual leave is meant for planned holidays and personal time. An employee requests annual leave in the HR portal at least 7 days before the start date. The line manager approves or declines the request within 3 working days.
+
+New employees may use annual leave after they complete one month of service. Leave taken before it is accrued is unpaid unless the manager and HR both approve it in writing. Annual leave is counted in working days. Saturday, Sunday, and published public holidays do not reduce the annual leave balance.
+
+Part-time employees receive a pro-rated balance. A person who works three days a week receives 12 annual leave days. HR calculates the balance on the joining date and shows it in the HR portal.
+
+2. Casual leave
+
+Every full-time employee also receives 8 casual leave days in a calendar year. Casual leave is for unexpected personal needs that are not covered by sick leave. Examples include a home emergency, a family appointment, or a short personal errand.
+
+Casual leave should be requested on the same day, or as early as the employee can. A manager may ask for a short reason. Casual leave cannot be combined with annual leave to extend a holiday unless HR approves the combination in advance.
+
+Unused casual leave expires on 31 December. Casual leave is not paid out when someone leaves the company.
+
+3. Carrying leave forward
+
+Employees may carry forward unused annual leave into the next calendar year. The maximum carry-forward is 5 annual leave days. Any annual leave above those 5 days expires on 31 December.
+
+Carried annual leave must be used by 31 March of the next year. Days that are still unused on 1 April expire. The HR portal shows the carried balance separately from the new year's 20 days.
+
+Casual leave cannot be carried forward. Sick leave cannot be carried forward. There is no option to sell unused leave back to the company.
+
+Example: an employee who has 7 unused annual leave days on 31 December carries 5 days forward. The other 2 days expire. If those 5 days are not used by 31 March, they also expire.
+
+4. Sick leave
+
+Every full-time employee receives 10 sick leave days in a calendar year. Sick leave is for the employee's own illness or injury. An employee who is sick informs the manager before the normal start time, or as soon as possible.
+
+A medical certificate is required when sick leave lasts more than 2 consecutive working days. The certificate is uploaded to the HR portal. Sick leave without a required certificate may be treated as unpaid leave.
+
+Sick leave does not carry forward, and it is not paid out when employment ends.
+
+5. Work from home
+
+Employees may work from home for up to 2 days in a week. The manager approves the days at the start of the week. Work-from-home days are working days, so they do not reduce annual leave or casual leave.
+
+Customer meetings, training days, and month-end closing days are office days unless the manager makes an exception. Employees who work from home must be available on chat and email during core hours, which are 10:00 to 16:00 local time.
+
+6. Public holidays and how to apply
+
+Northwind Labs publishes the public holiday list in January. A public holiday is not deducted from annual leave, casual leave, or sick leave.
+
+To apply for planned leave, the employee opens the HR portal, chooses the leave type, enters the dates, and submits the request. The manager receives a notification. HR records the decision. If two people on the same small team ask for the same week, the manager may approve only one request so the team can keep working.
+
+Emergency leave can be requested by phone. The employee still enters it in the HR portal within 2 working days after returning.
+
+7. Notice period
+
+An employee who resigns gives 30 days of written notice. During the notice period the person may use approved annual leave. Casual leave during the notice period needs HR approval. Unused annual leave is paid with the final salary up to the balance shown in the HR portal. Unused casual leave and unused sick leave are not paid.
+
+This sample ends here. It does not describe salary, bonuses, insurance, or disciplinary rules. If a question is not answered by the sections above, the assistant should say that the information was not found.

@@ -1,0 +1,70 @@
+services:
+  valkey:
+    image: valkey/valkey:8-alpine
+    container_name: m08_valkey
+    command: >
+      valkey-server
+      --appendonly yes
+      --appendfsync everysec
+      --save 60 1000
+      --maxmemory 512mb
+      --maxmemory-policy noeviction
+      --tcp-keepalive 60
+      --maxclients 10000
+    ports:
+      - "6379:6379"
+    volumes:
+      - valkey_data:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: m08_api
+    command: ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file:
+      - .env
+    environment:
+      REDIS_URL: redis://valkey:6379/0
+    ports:
+      - "8000:8000"
+    volumes:
+      - shared_uploads:/app/uploads
+    depends_on:
+      valkey:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # Note: container_name omitted intentionally so `docker compose up --scale worker=4` works!
+    command: ["python", "worker.py"]
+    env_file:
+      - .env
+    environment:
+      REDIS_URL: redis://valkey:6379/0
+      RQ_QUEUES: critical,high,default,low
+    volumes:
+      - shared_uploads:/app/uploads
+    depends_on:
+      valkey:
+        condition: service_healthy
+    stop_grace_period: 60s
+    restart: unless-stopped
+
+volumes:
+  valkey_data:
+  shared_uploads:

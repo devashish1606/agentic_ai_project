@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic AI, LLMs &amp; DevOps — Visual Interactive Mastery Portal</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121933;
+      --surface-2: #182244;
+      --border: #273463;
+      --text: #e8ecf8;
+      --muted: #98a4cc;
+      --accent: #6ee7b7;
+      --accent-2: #60a5fa;
+      --accent-3: #c084fc;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, #16224a 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 16, 32, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 16px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand p { margin: 2px 0 0; color: var(--muted); font-size: 0.85rem; }
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    .progress-bar-wrap {
+      width: 140px;
+      height: 8px;
+      background: #090d1a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+    nav.tabs {
+      display: flex;
+      gap: 8px;
+      padding: 14px 28px 0;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent-2); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.22), rgba(110, 231, 183, 0.16));
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    main { max-width: 1320px; margin: 0 auto; padding: 22px 28px 60px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    input[type="text"], textarea, select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    input[type="text"] { flex: 1; min-width: 240px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--accent-2);
+      white-space: nowrap;
+    }
+    .badge.p1 { color: var(--accent); }
+    .badge.p2 { color: var(--accent-2); }
+    .badge.p3 { color: var(--accent-3); }
+    .badge.p4 { color: var(--warn); }
+    .card h3 { margin: 0; font-size: 1.04rem; }
+    .card .path { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); word-break: break-all; }
+    .topic-list {
+      list-style: none;
+      margin: 4px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+    .topic-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #d6def5;
+      padding: 4px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .topic-item:hover { background: rgba(255, 255, 255, 0.04); }
+    .topic-item input { margin-top: 3px; accent-color: var(--accent); cursor: pointer; }
+    .topic-item.done span { text-decoration: line-through; color: var(--muted); }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 18px;
+    }
+    .sim-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .sim-box h2 { margin: 0 0 6px; font-size: 1.1rem; color: var(--accent); }
+    .sim-box p.sub { margin: 0 0 14px; font-size: 0.86rem; color: var(--muted); }
+    .token-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.14);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .pill small { font-size: 0.65rem; opacity: 0.75; }
+    .heatmap {
+      display: grid;
+      gap: 4px;
+      margin-top: 12px;
+      overflow-x: auto;
+    }
+    .hm-cell {
+      padding: 6px 4px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .btn {
+      background: linear-gradient(135deg, var(--accent-2), #3b82f6);
+      color: #071124;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+    .btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .state-view {
+      background: #080c18;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      color: #bfe3ff;
+      margin-top: 10px;
+    }
+    .layer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 0.83rem;
+      font-family: var(--mono);
+    }
+    table.comp { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 10px; }
+    table.comp th, table.comp td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 6px;
+      text-align: left;
+    }
+    table.comp th { color: var(--accent-2); }
+    .arch-svg-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      overflow-x: auto;
+    }
+    @media (max-width: 640px) {
+      .grid, .sim-grid { grid-template-columns: 1fr; }
+      header, nav.tabs, main { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Agentic AI, LLMs, RAG, LangGraph, MCP, Git, Docker &amp; AWS ECS</h1>
+      <p>Beginner-to-Very-Advanced Visual Curriculum Explorer &amp; Interactive Lab Simulators</p>
+    </div>
+    <div class="progress-pill">
+      <span id="progressText">0 / 0 topics</span>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+      <button class="btn secondary" onclick="resetProgress()" title="Reset checklist">Reset</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('curriculum', this)">📚 Curriculum &amp; Checklist</button>
+    <button class="tab-btn" onclick="switchTab('simulators', this)">🧪 Interactive AI &amp; Infra Labs</button>
+    <button class="tab-btn" onclick="switchTab('architecture', this)">🗺️ End-to-End Platform Map</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: CURRICULUM -->
+    <section id="curriculum" class="panel active">
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search any topic (e.g., RoPE, ChatML, Valkey, MongoDBSaver, Cypher, ECR, Health Check)..." oninput="renderModules()" />
+        <select id="phaseFilter" onchange="renderModules()">
+          <option value="all">All Phases (16 Modules + Capstone)</option>
+          <option value="p1">Phase 1: LLM Foundations, APIs, Prompting, Local &amp; HF</option>
+          <option value="p2">Phase 2: Agentic AI, RAG, Async Queues &amp; Multimodal</option>
+          <option value="p3">Phase 3: LangGraph, Memory, Graph, Voice, MCP &amp; Agents SDK</option>
+          <option value="p4">Phase 4: Git Internals, Docker &amp; AWS ECS Production</option>
+        </select>
+      </div>
+      <div class="grid" id="modulesGrid"></div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE SIMULATORS -->
+    <section id="simulators" class="panel">
+      <div class="sim-grid">
+        <!-- 1. BPE Token Visualizer -->
+        <div class="sim-box">
+          <h2>1. Subword Tokenization &amp; Cost Visualizer</h2>
+          <p class="sub">Explore how subword tokenizers split whitespace, code, digits, and punctuation (Module 01).</p>
+          <textarea id="tokInput" rows="2" style="width:100%;" oninput="runTokenizer()">def agent_loop(x=42): return "Hello, LangGraph! 🚀"</textarea>
+          <div id="tokStats" style="margin-top:8px; font-size:0.83rem; color:var(--muted);"></div>
+          <div class="token-pills" id="tokPills"></div>
+        </div>
+
+        <!-- 2. Causal Self-Attention Heatmap -->
+        <div class="sim-box">
+          <h2>2. Causal Multi-Head Attention Visualizer</h2>
+          <p class="sub">Click any query row to inspect causal masking (`j &gt; i` blocked) and scaled softmax weights (Module 01).</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <input type="text" id="attnTokens" value="The agent called search tool" oninput="renderAttention()" />
+            <button class="btn secondary" onclick="renderAttention()">Recompute</button>
+          </div>
+          <div id="attnGrid"></div>
+        </div>
+
+        <!-- 3. Hybrid RAG + RRF Simulator -->
+        <div class="sim-box">
+          <h2>3. Hybrid RAG + Reciprocal Rank Fusion (RRF)</h2>
+          <p class="sub">See why combining Dense Vector rank + Sparse BM25 rank via RRF beats naive single-retriever search (Module 07).</p>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <label style="font-size:0.84rem;">RRF Constant k = <strong id="rrfKVal">60</strong></label>
+            <input type="range" id="rrfK" min="1" max="100" value="60" oninput="renderRRF()" />
+          </div>
+          <div id="rrfTable"></div>
+        </div>
+
+        <!-- 4. LangGraph Cyclic State Stepper -->
+        <div class="sim-box">
+          <h2>4. LangGraph Cyclic Agent + Checkpointer Stepper</h2>
+          <p class="sub">Step through `Triage → Retrieve → Draft → Critic` with `thread_id` checkpoint snapshots (Module 09).</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" onclick="stepGraph(1)">Next Superstep →</button>
+            <button class="btn secondary" onclick="stepGraph(-1)">← Time-Travel Back</button>
+            <button class="btn secondary" onclick="resetGraph()">Reset Thread</button>
+          </div>
+          <div class="state-view" id="graphStateView"></div>
+        </div>
+
+        <!-- 5. Docker Multi-Stage Optimizer -->
+        <div class="sim-box">
+          <h2>5. Docker Image Optimization &amp; Security Simulator</h2>
+          <p class="sub">Toggle production hardening options to compare image size, attack surface, and cache hits (Module 16).</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <label><input type="checkbox" id="optMultiStage" checked onchange="renderDocker()" /> Multi-Stage Build</label>
+            <label><input type="checkbox" id="optIgnore" checked onchange="renderDocker()" /> .dockerignore</label>
+            <label><input type="checkbox" id="optNonRoot" checked onchange="renderDocker()" /> Non-Root USER</label>
+            <label><input type="checkbox" id="optDistroless" onchange="renderDocker()" /> Distroless / Slim</label>
+          </div>
+          <div id="dockerLayers"></div>
+        </div>
+
+        <!-- 6. Voice AI Latency Budget -->
+        <div class="sim-box">
+          <h2>6. Voice AI Agent Latency Budget (Chained vs S2S)</h2>
+          <p class="sub">Compare end-to-end mouth-to-ear latency across VAD, STT, LLM TTFT, and TTS streaming (Module 12).</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+            <select id="voiceMode" onchange="renderVoice()">
+              <option value="chained">Chained Pipeline (VAD → STT → LLM → TTS)</option>
+              <option value="s2s">Speech-to-Speech (OpenAI Realtime / Gemini Live)</option>
+            </select>
+          </div>
+          <div id="voiceBudget"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ARCHITECTURE -->
+    <section id="architecture" class="panel">
+      <div class="arch-svg-wrap">
+        <h2 style="margin-top:0; color:var(--accent);">End-to-End Enterprise Agentic AI Architecture (Capstone Blueprint)</h2>
+        <p style="color:var(--muted); margin-bottom:18px;">How every module in this curriculum fits together in a production system deployed on Docker &amp; AWS ECS Fargate.</p>
+        <svg viewBox="0 0 1120 540" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family: Inter, sans-serif;">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
+            </marker>
+          </defs>
+          <!-- Background zones -->
+          <rect x="15" y="20" width="210" height="500" rx="14" fill="#182244" stroke="#273463" />
+          <text x="120" y="48" fill="#6ee7b7" font-size="14" font-weight="700" text-anchor="middle">Clients &amp; Interfaces</text>
+
+          <rect x="255" y="20" width="290" height="500" rx="14" fill="#182244" stroke="#273463" />
+          <text x="400" y="48" fill="#60a5fa" font-size="14" font-weight="700" text-anchor="middle">Gateway, Queues &amp; Orchestration</text>
+
+          <rect x="575" y="20" width="260" height="500" rx="14" fill="#182244" stroke="#273463" />
+          <text x="705" y="48" fill="#c084fc" font-size="14" font-weight="700" text-anchor="middle">Memory, RAG &amp; MCP Tools</text>
+
+          <rect x="865" y="20" width="240" height="500" rx="14" fill="#182244" stroke="#273463" />
+          <text x="985" y="48" fill="#fbbf24" font-size="14" font-weight="700" text-anchor="middle">Models &amp; AWS ECS Infra</text>
+
+          <!-- Nodes: Clients -->
+          <rect x="35" y="80" width="170" height="64" rx="10" fill="#121933" stroke="#6ee7b7" />
+          <text x="120" y="108" fill="#e8ecf8" font-size="13" font-weight="600" text-anchor="middle">Web / OpenWebUI</text>
+          <text x="120" y="128" fill="#98a4cc" font-size="11" text-anchor="middle">Module 04 • SSE Stream</text>
+
+          <rect x="35" y="175" width="170" height="64" rx="10" fill="#121933" stroke="#6ee7b7" />
+          <text x="120" y="203" fill="#e8ecf8" font-size="13" font-weight="600" text-anchor="middle">CLI Coding Agent</text>
+          <text x="120" y="223" fill="#98a4cc" font-size="11" text-anchor="middle">Module 06 • Pydantic</text>
+
+          <rect x="35" y="270" width="170" height="64" rx="10" fill="#121933" stroke="#6ee7b7" />
+          <text x="120" y="298" fill="#e8ecf8" font-size="13" font-weight="600" text-anchor="middle">Voice Cursor IDE</text>
+          <text x="120" y="318" fill="#98a4cc" font-size="11" text-anchor="middle">Module 12 • S2S / STT-TTS</text>
+
+          <rect x="35" y="365" width="170" height="64" rx="10" fill="#121933" stroke="#6ee7b7" />
+          <text x="120" y="393" fill="#e8ecf8" font-size="13" font-weight="600" text-anchor="middle">Multimodal Vision</text>
+          <text x="120" y="413" fill="#98a4cc" font-size="11" text-anchor="middle">Module 08 • Images/PDF</text>
+
+          <!-- Nodes: Gateway & Orchestration -->
+          <rect x="280" y="80" width="240" height="72" rx="10" fill="#121933" stroke="#60a5fa" />
+          <text x="400" y="108" fill="#e8ecf8" font-size="13" font-weight="600" text-anchor="middle">AWS ALB + FastAPI Gateway</text>
+          <text x="400" y="128" fill="#98a4cc" font-size="11" text-anchor="middle">Modules 04, 08, 16 • Sync &amp; 202 Queue</text>
+
+          <rect x="280" y="185" width="240" height="76" rx="10" fill="#121933" stroke="#60a5fa" />
+          <text x="400" y="213" fill="#e8ecf8" font-size="13" font-weight="600" text-anchor="middle">Valkey / Redis + Python RQ</text>
+          <text x="400" y="233" fill="#98a4cc" font-size="11" text-anchor="middle">Module 08 • Scalable Worker Nodes</text>
+
+          <rect x="280" y="295" width="240" height="90" rx="10" fill="#121933" stroke="#60a5fa" />
+          <text x="400" y="324" fill="#e8ecf8" font-size="13" font-weight="600" text-anchor="middle">LangGraph / Agents SDK</text>
+          <text x="400" y="344" fill="#98a4cc" font-size="11" text-anchor="middle">Modules 09, 14 • Cyclic StateGraph</text>
+          <text x="400" y="362" fill="#98a4cc" font-size="11" text-anchor="middle">Conditional Routing + HITL</text>
+
+          <rect x="280" y="415" width="240" height="68" rx="10" fill="#121933" stroke="#60a5fa" />
+          <text x="400" y="443" fill="#e8ecf8" font-size="13" font-weight="600" text-anchor="middle">MongoDB Checkpointer</text>
+          <text x="400" y="463" fill="#98a4cc" font-size="11" text-anchor="middle">Module 09 • Thread Snapshots &amp; Replay</text>
+
+          <!-- Nodes: Memory & Tools -->
+          <rect x="595" y="80" width="220" height="76" rx="10" fill="#121933" stroke="#c084fc" />
+          <text x="705" y="108" fill="#e8ecf8" font-size="13" font-weight="600" text-anchor="middle">Qdrant Vector RAG</text>
+          <text x="705" y="128" fill="#98a4cc" font-size="11" text-anchor="middle">Module 07 • Hybrid HNSW + BM25</text>
+
+          <rect x="595" y="185" width="220" height="76" rx="10" fill="#121933" stroke="#c084fc" />
+          <text x="705" y="213" fill="#e8ecf8" font-size="13" font-weight="600" text-anchor="middle">Mem0 Memory Layer</text>
+          <text x="705" y="233" fill="#98a4cc" font-size="11" text-anchor="middle">Module 10 • Factual/Episodic/Semantic</text>
+
+          <rect x="595" y="290" width="220" height="76" rx="10" fill="#121933" stroke="#c084fc" />
+          <text x="705" y="318" fill="#e8ecf8" font-size="13" font-weight="600" text-anchor="middle">Neo4j &amp; Kuzu Graph</text>
+          <text x="705" y="338" fill="#98a4cc" font-size="11" text-anchor="middle">Module 11 • Multi-Hop Cypher Memory</text>
+
+          <rect x="595" y="395" width="220" height="76" rx="10" fill="#121933" stroke="#c084fc" />
+          <text x="705" y="423" fill="#e8ecf8" font-size="13" font-weight="600" text-anchor="middle">MCP Tool Servers</text>
+          <text x="705" y="443" fill="#98a4cc" font-size="11" text-anchor="middle">Module 13 • JSON-RPC stdio / HTTP</text>
+
+          <!-- Nodes: Models & Infra -->
+          <rect x="885" y="80" width="200" height="82" rx="10" fill="#121933" stroke="#fbbf24" />
+          <text x="985" y="108" fill="#e8ecf8" font-size="13" font-weight="600" text-anchor="middle">Cloud LLM APIs</text>
+          <text x="985" y="128" fill="#98a4cc" font-size="11" text-anchor="middle">Modules 01–03 • OpenAI &amp; Gemini</text>
+          <text x="985" y="146" fill="#98a4cc" font-size="11" text-anchor="middle">CoT + ChatML + Structured Outputs</text>
+
+          <rect x="885" y="190" width="200" height="82" rx="10" fill="#121933" stroke="#fbbf24" />
+          <text x="985" y="218" fill="#e8ecf8" font-size="13" font-weight="600" text-anchor="middle">Local &amp; Open Weights</text>
+          <text x="985" y="238" fill="#98a4cc" font-size="11" text-anchor="middle">Modules 04–05 • Ollama &amp; HF Gemma</text>
+
+          <rect x="885" y="300" width="200" height="82" rx="10" fill="#121933" stroke="#fbbf24" />
+          <text x="985" y="328" fill="#e8ecf8" font-size="13" font-weight="600" text-anchor="middle">Git &amp; CI/CD</text>
+          <text x="985" y="348" fill="#98a4cc" font-size="11" text-anchor="middle">Module 15 • Rebase, PRs, Actions</text>
+
+          <rect x="885" y="405" width="200" height="86" rx="10" fill="#121933" stroke="#fbbf24" />
+          <text x="985" y="433" fill="#e8ecf8" font-size="13" font-weight="600" text-anchor="middle">Docker &amp; AWS ECS/ECR</text>
+          <text x="985" y="453" fill="#98a4cc" font-size="11" text-anchor="middle">Module 16 • Multi-Stage Fargate</text>
+
+          <!-- Arrows -->
+          <line x1="205" y1="112" x2="275" y2="112" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="205" y1="207" x2="275" y2="128" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="205" y1="302" x2="275" y2="330" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="205" y1="397" x2="275" y2="225" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)" />
+
+          <line x1="400" y1="152" x2="400" y2="180" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="400" y1="261" x2="400" y2="290" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="400" y1="385" x2="400" y2="410" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)" />
+
+          <line x1="520" y1="320" x2="590" y2="120" stroke="#c084fc" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="520" y1="335" x2="590" y2="225" stroke="#c084fc" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="520" y1="345" x2="590" y2="328" stroke="#c084fc" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="520" y1="360" x2="590" y2="430" stroke="#c084fc" stroke-width="2" marker-end="url(#arrow)" />
+
+          <line x1="815" y1="120" x2="880" y2="120" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="815" y1="223" x2="880" y2="230" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow)" />
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CURRICULUM = [
+      {
+        id: "m01", phase: "p1", title: "01. LLM Foundations & Transformers",
+        path: "modules/01_llm_foundations_and_transformers/",
+        topics: [
+          "Understanding Large Language Models (LLMs)",
+          "Deep Dive into the GPT Architecture",
+          "How LLMs Work under the Hood?",
+          "Fundamentals of Tokenization in NLP",
+          "Implementing a Custom Tokenizer in Python",
+          "The Transformer Breakthrough: Google’s Paper on Attention",
+          "Deep Diving into Vector Embeddings",
+          "Role of Positional Encodings in Transformers",
+          "Understanding Multi-Head Attention for Rich Context"
+        ]
+      },
+      {
+        id: "m02", phase: "p1", title: "02. OpenAI & Google Gemini APIs",
+        path: "modules/02_openai_and_gemini_apis/",
+        topics: [
+          "Configuring Your OpenAI Account",
+          "Invoking OpenAI APIs with Python",
+          "Creating and Setting Up Google Gemini Account",
+          "Using Google Gemini with OpenAI-Compatible APIs"
+        ]
+      },
+      {
+        id: "m03", phase: "p1", title: "03. Prompt Engineering & Serialization",
+        path: "modules/03_prompt_engineering_and_serialization/",
+        topics: [
+          "Prompt Fundamentals: Encoding Instructions for LLMs",
+          "Prompting Types: Zero-Shot, Few-Shot, One-Shot",
+          "One-Shot Prompting for Deterministic Inference",
+          "Few-Shot Prompting for Contextual Generalization",
+          "Structured Outputs with Few-Shot Prompting",
+          "Diagnose and Improve a Failing LLM Prompt",
+          "Chain-of-Thought (CoT) for Reasoning",
+          "Auto-CoT: Automated Reasoning Prompt Generation",
+          "Persona-Based Prompting",
+          "Introduction to Prompt Serialization Styles",
+          "Alpaca Prompt Template for Instruction Tuning",
+          "ChatML Schema: OpenAI’s Structured Prompt Format",
+          "INST Format: LLaMA-2 Instruction Specification"
+        ]
+      },
+      {
+        id: "m04", phase: "p1", title: "04. Local LLMs: Ollama, OpenWebUI & FastAPI",
+        path: "modules/04_local_llms_ollama_openwebui_fastapi/",
+        topics: [
+          "Ollama Overview: Local LLM Runtime Engine",
+          "Dockerized Environment Setup for LLMs",
+          "Running Ollama Models with Docker Runner",
+          "Configuring OpenWebUI with Ollama Backend",
+          "FastAPI Environment Setup & Dependencies",
+          "Integrating Ollama with FastAPI & Python APIs"
+        ]
+      },
+      {
+        id: "m05", phase: "p1", title: "05. Hugging Face Deployment & Open Weights",
+        path: "modules/05_hugging_face_deployment/",
+        topics: [
+          "Hugging Face Model Deployment – Section Intro",
+          "Configuring and Securing Hugging Face Account",
+          "Accessing Instruct-Tuned Models (Google Gemma)",
+          "Installing and Using Hugging Face CLI Tools",
+          "Model Downloading & Execution from HF Hub"
+        ]
+      },
+      {
+        id: "m06", phase: "p2", title: "06. Agentic AI & CLI Coding Agent",
+        path: "modules/06_agentic_ai_fundamentals/",
+        topics: [
+          "Agentic AI Fundamentals – Section Intro",
+          "What Exactly Are AI Agents? (Core Concepts)",
+          "Coding Your First AI Agent",
+          "Enforcing Structured Outputs with Pydantic",
+          "Building a CLI Coding Agent (Claude Code) from Scratch",
+          "Decide Whether a Product Actually Needs an AI Agent"
+        ]
+      },
+      {
+        id: "m07", phase: "p2", title: "07. RAG & LangChain Mastery",
+        path: "modules/07_rag_and_langchain/",
+        topics: [
+          "Intro to RAG & LangChain – Section Overview",
+          "Defining the Core Problem in RAG Systems",
+          "Naive Retrieval-Based Solution Approach",
+          "RAG Pipeline – Indexing Workflow Explained",
+          "RAG Pipeline – Retrieval Mechanism in Depth",
+          "Local Vector DB Setup with Docker Compose",
+          "LangChain Installation & Setup",
+          "LangChain Document Loaders for PDF",
+          "LangChain Document Chunking & Splitting",
+          "LangChain Vector Store as Retrievers",
+          "LangChain-Powered RAG Retrieval Execution",
+          "Design a RAG System for Company Knowledge"
+        ]
+      },
+      {
+        id: "m08", phase: "p2", title: "08. Async RAG Queues & Multimodal Agents",
+        path: "modules/08_async_rag_queues_and_multimodal/",
+        topics: [
+          "Sync vs Async in RAG Architectures",
+          "Introduction to Queues System Design for Async Setup",
+          "Python RQ Setup Distributed Queues",
+          "Setting up Redis and Valkey with Docker",
+          "Worker Orchestration with Python RQ",
+          "FastAPI Endpoints setup for chat Queue",
+          "Asynchronous Message Enqueueing with FastAPI",
+          "FastAPI Polling & Dequeuing Messages from Async Queues",
+          "Running & Scaling Worker Nodes for Background Processing",
+          "What is Multi Modal Agent?",
+          "Sending Multimedia to LLM (Images)"
+        ]
+      },
+      {
+        id: "m09", phase: "p3", title: "09. LangGraph & MongoDB Checkpointing",
+        path: "modules/09_langgraph_and_checkpointing/",
+        topics: [
+          "Section Intro - Why LangGraph is a Game-Changer for AI Agents",
+          "Deep Dive into LangGraph – Core Concepts, Nodes and Edges",
+          "Setting Up LangGraph – Installation and Environment Configuration",
+          "Defining State in LangGraph for AI Agent Context",
+          "Defining Nodes and Functions in LangGraph",
+          "Connecting Nodes with Edges – Designing Complex AI Graph",
+          "Testing and Debugging Your LangGraph AI Workflow",
+          "Integrating AI LLMs into LangGraph",
+          "Conditional Edges & Smart Routing",
+          "Design a Multi-Step AI Agent Workflow",
+          "What is Checkpointing? Enabling Persistence in AI Agent Workflows",
+          "Setting Up MongoDB with Docker for LangGraph Checkpoint Storage",
+          "Implementing MongoDB Checkpointer in LangGraph Workflow Graphs"
+        ]
+      },
+      {
+        id: "m10", phase: "p3", title: "10. Agent Memory Layer & Mem0",
+        path: "modules/10_agent_memory_layer/",
+        topics: [
+          "Section Intro - The Memory Layer in AI Agents",
+          "What is Memory in AI and Agents",
+          "Different Types of Memory Architectures in AI and Agent",
+          "Short-Term Memory – Handling Context Windows",
+          "Long-Term Memory – Persistent Knowledge",
+          "Factual Memory for AI Agents",
+          "Episodic Memory in AI Workflows",
+          "Semantic Memory for General Knowledge",
+          "Mem0 Setup with Python for AI Memory Layer",
+          "Mem0 Configuration with Python for Agents",
+          "Vector Database Setup with Docker for Memory",
+          "Using Vector Databases for AI Agent Memory",
+          "Choose the Right Memory Architecture for an AI Agent"
+        ]
+      },
+      {
+        id: "m11", phase: "p3", title: "11. Graph Memory (Neo4j, Kuzu & Cypher)",
+        path: "modules/11_graph_memory_neo4j_kuzu/",
+        topics: [
+          "Section Intro to the Graph Memory",
+          "What is a Graph in AI and Data Systems",
+          "Why Graph Memory is Needed in AI Agents",
+          "Introduction to Graph Databases Neo4j and Kuzu",
+          "Setting Up Neo4j Cloud Instance for Graph Memory",
+          "Basics of Cypher Query for Graph Databases",
+          "Adding Graph Database Support for Memory Agent",
+          "Testing Graph Memory Implementation in Agents"
+        ]
+      },
+      {
+        id: "m12", phase: "p3", title: "12. Conversational & Voice Agents",
+        path: "modules/12_conversational_and_voice_agents/",
+        topics: [
+          "Section Intro to Conversational Agentic AI",
+          "Understanding Conversational AI for Agents",
+          "The S2S and Chained Voice Agents",
+          "Speech To Speech Voice Agents",
+          "Understanding the Chained Pattern for Voice Agents",
+          "Setting Up STT for Chained Conversational Agent",
+          "Setting Up OpenAI GPT Completions for Chained Agent",
+          "Setting Up TTS for Conversational AI Agents",
+          "Building a Voice Based AI Cursor IDE Clone",
+          "Design a Production Voice AI Agent"
+        ]
+      },
+      {
+        id: "m13", phase: "p3", title: "13. Model Context Protocol (MCP)",
+        path: "modules/13_model_context_protocol_mcp/",
+        topics: [
+          "Section Intro to Model Context Protocol",
+          "Understanding What Model Context Protocol (MCP) Is",
+          "Exploring the Architecture of MCP"
+        ]
+      },
+      {
+        id: "m14", phase: "p3", title: "14. OpenAI Agents SDK",
+        path: "modules/14_openai_agents_sdk/",
+        topics: [
+          "Introduction (OpenAI Agents SDK)",
+          "Hello World Agent",
+          "Hosted Tools in Agent SDK",
+          "Function Tools in Agent SDK",
+          "Agent As a Tool"
+        ]
+      },
+      {
+        id: "m15", phase: "p4", title: "15. Git & GitHub Internals",
+        path: "modules/15_git_and_github_mastery/",
+        topics: [
+          "Introduction to GIT series",
+          "Git init and hidden folder",
+          "Git commits and logs",
+          "Git internal working and configs",
+          "Git merge and git conflicts",
+          "Git Diff and stashing",
+          "Git rebase is not that scary",
+          "Insight of pushing code to github",
+          "How to make Pull Request and Open Source contribution"
+        ]
+      },
+      {
+        id: "m16", phase: "p4", title: "16. Docker & AWS ECS Production",
+        path: "modules/16_docker_and_aws_ecs_production/",
+        topics: [
+          "Introduction to Docker and the Rise of Containerization in DevOps",
+          "Real-World Problem That Docker Solves in Modern Development",
+          "Understanding the Difference Between Docker and Virtual Machines",
+          "How to Install Docker on Your System for Local Development",
+          "Docker Containers vs Docker Images: What's the Difference?",
+          "Introduction to Docker CLI and Commonly Used Commands",
+          "Running Docker Containers Using the CLI with Practical Examples",
+          "Working with Docker Images Through Command-Line Interface (CLI)",
+          "Exploring Docker Container Commands for Management and Debugging",
+          "Creating and Using a Dockerfile to Containerize Node.js Apps",
+          "Best Practices to Optimize Docker Images for Speed and Performance",
+          "Understanding and Implementing Port Mapping in Docker Containers",
+          "Auto Port Mapping in Docker: Dynamic Exposure of Container Ports",
+          "Publishing Docker Images to Docker Hub or Private Registries",
+          "Building Optimized Multi-Stage Docker Images for Production Use",
+          "Security Best Practices for Running Docker Containers Safely",
+          "Understanding Docker Bridge Networking for Container Communication",
+          "Creating and Using Custom Docker Bridges for Network Isolation",
+          "Docker Other Modes of Networking",
+          "Attaching Host Machine Volumes to Docker Containers for Data Sharing",
+          "Creating and Managing Custom Named Volumes in Docker for Persistence",
+          "Introduction to Docker Compose",
+          "Networking in Docker Compose",
+          "Volume in Docker Compose",
+          "Custom Docker builds",
+          "Introduction to Docker Orchestration and Why It’s Crucial for Production",
+          "Creating and Configuring a New AWS Account for ECS Deployment",
+          "Setting Up Amazon Elastic Container Registry (ECR) to Push Docker Images",
+          "Launching and Configuring ECS Clusters to Run Docker Containers",
+          "Defining ECS Tasks and Creating Task Definitions for Container Execution",
+          "Deploying ECS Services with Load Balancer for High Availability",
+          "Cleaning Up AWS ECS and ECR Resources to Avoid Unnecessary Billing",
+          "Debugging and Fixing ECS Health Check Failures During Container Deployment"
+        ]
+      },
+      {
+        id: "cap", phase: "p4", title: "Capstone: Enterprise Agentic Platform",
+        path: "projects/capstone_enterprise_agentic_platform/",
+        topics: [
+          "Unified Multi-Provider Router + LangGraph + MongoDB Checkpointer",
+          "Qdrant RAG + Mem0/Graph Memory + Valkey/RQ Async Workers + MCP + AWS ECS"
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "agentic_ai_curriculum_done_v1";
+    let completed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function updateProgress() {
+      const total = CURRICULUM.reduce((acc, m) => acc + m.topics.length, 0);
+      const done = Object.values(completed).filter(Boolean).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progressText").textContent = `${done} / ${total} topics (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function toggleTopic(key) {
+      completed[key] = !completed[key];
+      if (!completed[key]) delete completed[key];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
+      renderModules();
+    }
+
+    function resetProgress() {
+      completed = {};
+      localStorage.removeItem(STORAGE_KEY);
+      renderModules();
+    }
+
+    function renderModules() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const phase = document.getElementById("phaseFilter").value;
+      const grid = document.getElementById("modulesGrid");
+      grid.innerHTML = "";
+
+      const phaseNames = { p1: "Phase 1 • LLM Core", p2: "Phase 2 • Agents & RAG", p3: "Phase 3 • Stateful & Voice", p4: "Phase 4 • Infra & Cloud" };
+
+      CURRICULUM.forEach(mod => {
+        if (phase !== "all" && mod.phase !== phase) return;
+        const matchingTopics = mod.topics.map((t, idx) => ({ t, idx }))
+          .filter(item => !q || mod.title.toLowerCase().includes(q) || item.t.toLowerCase().includes(q));
+        if (q && matchingTopics.length === 0) return;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-header">
+            <h3>${mod.title}</h3>
+            <span class="badge ${mod.phase}">${phaseNames[mod.phase]}</span>
+          </div>
+          <div class="path">${mod.path}</div>
+        `;
+        const ul = document.createElement("ul");
+        ul.className = "topic-list";
+        matchingTopics.forEach(({ t, idx }) => {
+          const key = `${mod.id}_${idx}`;
+          const isDone = !!completed[key];
+          const li = document.createElement("li");
+          li.className = `topic-item ${isDone ? "done" : ""}`;
+          li.onclick = () => toggleTopic(key);
+          li.innerHTML = `<input type="checkbox" ${isDone ? "checked" : ""} onclick="event.stopPropagation(); toggleTopic('${key}')" /><span>${t}</span>`;
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+        grid.appendChild(card);
+      });
+      updateProgress();
+    }
+
+    // --- Simulator 1: Subword Tokenizer ---
+    const PALETTE = ["#1e3a5f", "#2d2a5e", "#1e4d3b", "#4c2c4a", "#4a381b"];
+    function runTokenizer() {
+      const text = document.getElementById("tokInput").value;
+      // Educational regex pre-tokenizer + subword split simulation
+      const raw = text.match(/ ?[A-Za-z]+| ?[0-9]{1,3}| ?[^\sA-Za-z0-9]+|\s+/g) || [];
+      const tokens = [];
+      raw.forEach(piece => {
+        if (piece.length > 7 && /^[ ?A-Za-z]+$/.test(piece)) {
+          tokens.push(piece.slice(0, 4), piece.slice(4));
+        } else {
+          tokens.push(piece);
+        }
+      });
+      const pills = document.getElementById("tokPills");
+      pills.innerHTML = "";
+      tokens.forEach((tok, i) => {
+        const id = Array.from(tok).reduce((h, c) => (h * 131 + c.charCodeAt(0)) % 50257, 17);
+        const div = document.createElement("div");
+        div.className = "pill";
+        div.style.background = PALETTE[i % PALETTE.length];
+        const display = tok.replace(/ /g, "·").replace(/\n/g, "↵");
+        div.innerHTML = `<span>${display}</span><small>id:${id}</small>`;
+        pills.appendChild(div);
+      });
+      const ratio = tokens.length ? (text.length / tokens.length).toFixed(2) : "0";
+      document.getElementById("tokStats").textContent = `Characters: ${text.length} | Tokens: ${tokens.length} | Compression: ${ratio} chars/token`;
+    }
+
+    // --- Simulator 2: Causal Attention ---
+    function renderAttention() {
+      const words = document.getElementById("attnTokens").value.trim().split(/\s+/).slice(0, 7);
+      const n = words.length;
+      const grid = document.getElementById("attnGrid");
+      if (!n) { grid.innerHTML = ""; return; }
+      const cols = n + 1;
+      let html = `<div class="heatmap" style="grid-template-columns: 90px repeat(${n}, minmax(48px, 1fr));">`;
+      html += `<div class="hm-cell" style="font-weight:700;color:var(--accent);">Q \\ K</div>`;
+      words.forEach(w => html += `<div class="hm-cell" style="font-weight:700;">${w}</div>`);
+
+      for (let i = 0; i < n; i++) {
+        html += `<div class="hm-cell" style="font-weight:700;text-align:left;">${words[i]}</div>`;
+        const scores = [];
+        for (let j = 0; j <= i; j++) {
+          const sim = Math.exp(((i === j ? 1.4 : 0.6) + ((words[i].length + words[j].length) % 3) * 0.25));
+          scores.push(sim);
+        }
+        const sum = scores.reduce((a, b) => a + b, 0);
+        for (let j = 0; j < n; j++) {
+          if (j > i) {
+            html += `<div class="hm-cell" style="background:#080c18;color:#475569;">-∞ (0.00)</div>`;
+          } else {
+            const w = scores[j] / sum;
+            const alpha = Math.min(0.9, 0.12 + w * 0.95).toFixed(2);
+            html += `<div class="hm-cell" style="background:rgba(96,165,250,${alpha});color:#fff;">${w.toFixed(2)}</div>`;
+          }
+        }
+      }
+      html += "</div>";
+      grid.innerHTML = html;
+    }
+
+    // --- Simulator 3: Hybrid RRF ---
+    const RRF_DOCS = [
+      { id: "DOC-42", title: "ERR_VALKEY_OOM Runbook", vecRank: 6, bm25Rank: 1 },
+      { id: "DOC-19", title: "Redis & Valkey Memory Tuning", vecRank: 1, bm25Rank: 3 },
+      { id: "DOC-07", title: "Kubernetes Pod Eviction Guide", vecRank: 2, bm25Rank: 8 },
+      { id: "DOC-88", title: "RQ Worker Retry Configuration", vecRank: 4, bm25Rank: 2 }
+    ];
+    function renderRRF() {
+      const k = Number(document.getElementById("rrfK").value);
+      document.getElementById("rrfKVal").textContent = k;
+      const scored = RRF_DOCS.map(d => ({
+        ...d,
+        score: (1 / (k + d.vecRank)) + (1 / (k + d.bm25Rank))
+      })).sort((a, b) => b.score - a.score);
+
+      let html = `<table class="comp"><tr><th>Final Rank</th><th>Document</th><th>Vector Rank</th><th>BM25 Rank</th><th>RRF Score</th></tr>`;
+      scored.forEach((d, i) => {
+        html += `<tr><td><strong>#${i+1}</strong></td><td>${d.id}: ${d.title}</td><td>#${d.vecRank}</td><td>#${d.bm25Rank}</td><td style="color:var(--accent);font-family:var(--mono);">${d.score.toFixed(5)}</td></tr>`;
+      });
+      html += `</table>`;
+      document.getElementById("rrfTable").innerHTML = html;
+    }
+
+    // --- Simulator 4: LangGraph Stepper ---
+    const GRAPH_STEPS = [
+      { node: "__START__", ckpt: "ckpt_001", state: { thread_id: "sup-901", iteration: 0, intent: null, docs: [], draft: null, critic_verdict: null } },
+      { node: "triage_node", ckpt: "ckpt_002", state: { thread_id: "sup-901", iteration: 1, intent: "billing_refund", docs: [], draft: null, critic_verdict: null } },
+      { node: "retrieve_rag_and_graph", ckpt: "ckpt_003", state: { thread_id: "sup-901", iteration: 2, intent: "billing_refund", docs: ["refund_policy_v3.md", "Graph:User->Tier=Enterprise"], draft: null, critic_verdict: null } },
+      { node: "draft_response", ckpt: "ckpt_004", state: { thread_id: "sup-901", iteration: 3, intent: "billing_refund", docs: ["refund_policy_v3.md"], draft: "We can process an instant refund.", critic_verdict: null } },
+      { node: "quality_critic [LOOP BACK]", ckpt: "ckpt_005", state: { thread_id: "sup-901", iteration: 4, intent: "billing_refund", docs: ["refund_policy_v3.md"], draft: "We can process an instant refund.", critic_verdict: "REJECT: Missing citation [S1] & 14-day SLA window." } },
+      { node: "draft_response (revised)", ckpt: "ckpt_006", state: { thread_id: "sup-901", iteration: 5, intent: "billing_refund", docs: ["refund_policy_v3.md"], draft: "Per [S1], Enterprise refunds process within 14 days.", critic_verdict: "APPROVED" } },
+      { node: "__END__", ckpt: "ckpt_007 (MongoDB Saved)", state: { thread_id: "sup-901", iteration: 5, intent: "billing_refund", status: "COMPLETED", draft: "Per [S1], Enterprise refunds process within 14 days." } }
+    ];
+    let graphIdx = 0;
+    function stepGraph(delta) {
+      graphIdx = Math.max(0, Math.min(GRAPH_STEPS.length - 1, graphIdx + delta));
+      renderGraphStep();
+    }
+    function resetGraph() { graphIdx = 0; renderGraphStep(); }
+    function renderGraphStep() {
+      const s = GRAPH_STEPS[graphIdx];
+      document.getElementById("graphStateView").textContent =
+        `Superstep ${graphIdx}/${GRAPH_STEPS.length - 1} | Active Node: ${s.node} | Checkpoint: ${s.ckpt}\n` +
+        JSON.stringify(s.state, null, 2);
+    }
+
+    // --- Simulator 5: Docker Optimizer ---
+    function renderDocker() {
+      const ms = document.getElementById("optMultiStage").checked;
+      const ig = document.getElementById("optIgnore").checked;
+      const nr = document.getElementById("optNonRoot").checked;
+      const dl = document.getElementById("optDistroless").checked;
+      let size = dl ? 75 : 140;
+      if (!ms) size += 680;
+      if (!ig) size += 240;
+      const layers = [
+        { name: dl ? "Base: distroless/nodejs22 (zero shell)" : "Base: node:22-alpine (minimal musl)", mb: dl ? 48 : 110, bg: "#1b3a4b" },
+        { name: ms ? "Production node_modules only (builder discarded)" : "Full build toolchain + devDependencies + .cache", mb: ms ? 22 : 702, bg: ms ? "#1e4d3b" : "#5c2328" },
+        { name: ig ? "Compiled app (filtered via .dockerignore)" : "App + .git + .env + local logs leaked!", mb: ig ? 5 : 240, bg: ig ? "#223b5e" : "#5c3b1e" },
+      ];
+      let html = `<div style="margin-bottom:10px;font-size:0.9rem;">Estimated Image Size: <strong style="color:${size < 200 ? 'var(--accent)' : 'var(--danger)'};">${size} MB</strong> | Privilege: <strong style="color:${nr ? 'var(--accent)' : 'var(--danger)'};">${nr ? 'Non-Root (UID 1000)' : 'ROOT (UID 0 - Risk!)'}</strong></div>`;
+      layers.forEach(l => {
+        html += `<div class="layer-bar" style="background:${l.bg};"><span>${l.name}</span><span>${l.mb} MB</span></div>`;
+      });
+      document.getElementById("dockerLayers").innerHTML = html;
+    }
+
+    // --- Simulator 6: Voice AI Latency ---
+    function renderVoice() {
+      const mode = document.getElementById("voiceMode").value;
+      const stages = mode === "chained"
+        ? [
+            { stage: "Audio Capture + VAD Endpointing", ms: 160 },
+            { stage: "Streaming STT Finalization", ms: 140 },
+            { stage: "LLM First Token (TTFT) + 1st Sentence", ms: 260 },
+            { stage: "Streaming TTS First Audio Byte", ms: 150 }
+          ]
+        : [
+            { stage: "WebRTC Audio Frame + Server VAD", ms: 110 },
+            { stage: "Native Multimodal Audio-In -> Audio-Out", ms: 210 }
+          ];
+      const total = stages.reduce((a, s) => a + s.ms, 0);
+      let html = `<div style="margin-bottom:8px;">Total Mouth-to-Ear Latency: <strong style="color:${total < 400 ? 'var(--accent)' : 'var(--warn)'};">${total} ms</strong></div>`;
+      stages.forEach(s => {
+        const w = Math.round((s.ms / total) * 100);
+        html += `<div class="layer-bar" style="background:#1c294d;"><span>${s.stage} (${w}%)</span><span>${s.ms} ms</span></div>`;
+      });
+      document.getElementById("voiceBudget").innerHTML = html;
+    }
+
+    // Boot
+    renderModules();
+    runTokenizer();
+    renderAttention();
+    renderRRF();
+    renderGraphStep();
+    renderDocker();
+    renderVoice();
+  </script>
+</body>
+</html>

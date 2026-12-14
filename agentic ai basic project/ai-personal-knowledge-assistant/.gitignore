@@ -1,0 +1,13 @@
+.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+data/chroma_db/
+data/uploads/
+*.pyc
+.DS_Store
+*.pyo
+.mypy_cache/
+.ruff_cache/
+.streamlit/secrets.toml
