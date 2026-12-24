@@ -32,7 +32,6 @@ def main() -> None:
             "GEMINI_API_KEY=your-key-here"
         )
 
-    print("Asking Gemini...", flush=True)
     client = genai.Client(
         api_key=api_key,
         http_options=types.HttpOptions(
@@ -40,21 +39,35 @@ def main() -> None:
             retry_options=types.HttpRetryOptions(attempts=1),
         ),
     )
-    try:
-        interaction = client.interactions.create(
-            model=MODEL,
-            input="Explain how AI works in a few words",
-            timeout=60,
-        )
-    except Exception as exc:
-        message = str(exc)
-        if "Rate limit" in message or "429" in message:
-            raise SystemExit(
-                f"{MODEL} is over the free daily limit. Wait and run python run.py again."
-            ) from exc
-        raise SystemExit(f"Gemini request failed:\n{message}") from exc
 
-    print(interaction.output_text)
+    # One question, then the program stops. Left here so you can compare.
+    # question = input("Ask Gemini: ")
+    # if not question.strip():
+    #     raise SystemExit("Type a question, then press Enter.")
+
+    # Ask again after every reply. An empty line stops the program.
+    while True:
+        question = input("Ask Gemini (press Enter to stop): ")
+        if not question.strip():
+            break
+
+        print("Asking Gemini...", flush=True)
+        try:
+            interaction = client.interactions.create(
+                model=MODEL,
+                input=question,
+                timeout=60,
+            )
+        except Exception as exc:
+            message = str(exc)
+            if "Rate limit" in message or "429" in message:
+                raise SystemExit(
+                    f"{MODEL} is over the free daily limit. Wait and run python run.py again."
+                ) from exc
+            raise SystemExit(f"Gemini request failed:\n{message}") from exc
+
+        print(interaction.output_text)
+        print()
 
 
 if __name__ == "__main__":
